@@ -35,7 +35,6 @@
             line-height: 1.6;
         }
 
-        /* CRT Screen Container */
         .crt-screen {
             position: fixed;
             inset: 0;
@@ -44,7 +43,6 @@
             animation: analogFlicker 0.1s step-end infinite;
         }
 
-        /* Scanlines Effect */
         .scanlines {
             position: absolute;
             inset: 0;
@@ -74,7 +72,6 @@
             90% { opacity: 0.988; }
         }
 
-        /* Film Grain */
         .grain {
             position: absolute;
             inset: 0;
@@ -91,7 +88,6 @@
             75% { transform: translate(-2%, -2%); }
         }
 
-        /* Vignette */
         .vignette {
             position: absolute;
             inset: 0;
@@ -99,7 +95,6 @@
             pointer-events: none;
         }
 
-        /* Screen Curvature */
         .screen-curve {
             position: absolute;
             inset: 0;
@@ -108,7 +103,6 @@
             pointer-events: none;
         }
 
-        /* Loading Screen */
         .loading-screen {
             position: fixed;
             inset: 0;
@@ -182,7 +176,6 @@
             100% { opacity: 1; transform: translateY(0); }
         }
 
-        /* Main Container */
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -191,7 +184,6 @@
             z-index: 1;
         }
 
-        /* VHS Overlay */
         .vhs-overlay {
             position: fixed;
             top: 20px;
@@ -229,7 +221,6 @@
             z-index: 100;
         }
 
-        /* Channel Selector */
         .channel-selector {
             position: fixed;
             top: 50%;
@@ -267,7 +258,6 @@
             box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
         }
 
-        /* Channel Sections */
         .channel {
             display: none;
             min-height: 100vh;
@@ -303,7 +293,6 @@
             letter-spacing: 4px;
         }
 
-        /* Channel 01 - Broadcast */
         .broadcast-content {
             display: flex;
             flex-direction: column;
@@ -341,7 +330,6 @@
             50% { opacity: 1; }
         }
 
-        /* Sub-channel pages (accessible only from Channel 02) */
         .sub-channel {
             display: none;
             min-height: 100vh;
@@ -403,7 +391,6 @@
             margin-bottom: 20px;
         }
 
-        /* Channel 02 - Archives */
         .archive-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -446,7 +433,6 @@
             line-height: 1.6;
         }
 
-        /* Channel 03 - Experiments */
         .tape-list {
             display: flex;
             flex-direction: column;
@@ -491,7 +477,6 @@
             line-height: 1.6;
         }
 
-        /* Channel 04 - Logs */
         .log-entries {
             display: flex;
             flex-direction: column;
@@ -528,7 +513,6 @@
             color: var(--medium-gray);
         }
 
-        /* Channel 05 - Transmission */
         .transmission-content {
             max-width: 600px;
         }
@@ -569,7 +553,6 @@
             color: var(--medium-gray);
         }
 
-        /* Static Transition Overlay */
         .static-transition {
             position: fixed;
             inset: 0;
@@ -591,7 +574,6 @@
             100% { opacity: 0; }
         }
 
-        /* Responsive Design */
         @media (max-width: 768px) {
             .container {
                 padding: 40px 20px 80px;
@@ -643,7 +625,6 @@
 
         }
 
-        /* Accessibility */
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -656,7 +637,6 @@
     </style>
 </head>
 <body>
-    <!-- Loading Screen -->
     <div class="loading-screen">
         <div class="vhs-play">▶ PLAY</div>
         <div class="glitch-line"></div>
@@ -667,7 +647,6 @@
         </div>
     </div>
 
-    <!-- CRT Screen Effects -->
     <div class="crt-screen">
         <div class="scanlines"></div>
         <div class="grain"></div>
@@ -675,19 +654,15 @@
         <div class="screen-curve"></div>
     </div>
 
-    <!-- VHS Overlay -->
     <div class="vhs-overlay">
         <span class="rec-indicator"></span>
         <span id="current-channel">CH 01</span>
     </div>
 
-    <!-- Timestamp -->
     <div class="timestamp" id="timestamp"></div>
 
-    <!-- Static Transition -->
     <div class="static-transition" id="staticTransition"></div>
 
-    <!-- Channel Selector -->
     <div class="channel-selector">
         <button class="channel-btn active" data-channel="01">01</button>
         <button class="channel-btn" data-channel="02">02</button>
@@ -696,9 +671,7 @@
         <button class="channel-btn" data-channel="05">05</button>
     </div>
 
-    <!-- Main Container -->
     <div class="container">
-        <!-- Channel 01 - Broadcast -->
         <section class="channel active" id="channel-01">
             <div class="channel-header">CH 01 — BROADCAST</div>
             <h1 class="channel-title">HIMANK KHIANI</h1>
@@ -721,13 +694,9 @@
                     <div class="signal-bar"></div>
                     <div class="signal-bar"></div>
                 </div>
-                <p class="glitch-text">
-                    Signal Strength: STABLE
-                </p>
             </div>
         </section>
 
-        <!-- Channel 02 - Archives -->
         <section class="channel" id="channel-02">
             <div class="channel-header">CH 02 — ARCHIVES</div>
             <h1 class="channel-title">ABOUT</h1>
@@ -773,7 +742,6 @@
                 </a>
             </div>
 
-            <!-- Sub-pages (accessible only from Channel 02) -->
             <div class="sub-channel" id="sub-file-001">
                 <button class="back-btn" data-back="001">BACK TO ARCHIVES</button>
                 <div class="sub-channel-label">FILE_001 — ORIGIN</div>
@@ -843,7 +811,6 @@
             </div>
         </section>
 
-        <!-- Channel 03 - Experiments -->
         <section class="channel" id="channel-03">
             <div class="channel-header">CH 03 — EXPERIMENTS</div>
             <h1 class="channel-title">PROJECTS</h1>
@@ -891,7 +858,6 @@
             </div>
         </section>
 
-        <!-- Channel 04 - Logs -->
         <section class="channel" id="channel-04">
             <div class="channel-header">CH 04 — LOGS</div>
             <h1 class="channel-title">SKILLS</h1>
@@ -929,7 +895,6 @@
             </div>
         </section>
 
-        <!-- Channel 05 - Transmission -->
         <section class="channel" id="channel-05">
             <div class="channel-header">CH 05 — TRANSMISSION</div>
             <h1 class="channel-title">CONTACT</h1>
@@ -962,10 +927,8 @@
     </div>
 
     <script>
-        // Audio System - Low volume authentic CRT sounds
         const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 
-        // CRT Power-on sound
         function playCRTPowerOn() {
             const oscillator = audioContext.createOscillator();
             const gainNode = audioContext.createGain();
@@ -984,7 +947,6 @@
             oscillator.stop(audioContext.currentTime + 0.6);
         }
 
-        // Channel switch static burst
         function playChannelStatic() {
             const bufferSize = audioContext.sampleRate * 0.08;
             const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
@@ -1012,7 +974,6 @@
             source.start();
         }
 
-        // Mechanical button click
         function playButtonClick() {
             const oscillator = audioContext.createOscillator();
             const gainNode = audioContext.createGain();
@@ -1030,7 +991,6 @@
             oscillator.stop(audioContext.currentTime + 0.03);
         }
 
-        // Faint CRT hum
         let hum = null;
         function startCRTHum() {
             hum = audioContext.createOscillator();
@@ -1046,7 +1006,6 @@
             hum.start();
         }
 
-        // Timestamp
         function updateTimestamp() {
             const now = new Date();
             const hours = String(now.getHours()).padStart(2, '0');
@@ -1057,7 +1016,6 @@
         updateTimestamp();
         setInterval(updateTimestamp, 1000);
 
-        // Channel Switching
         const channelButtons = document.querySelectorAll('.channel-btn');
         const channels = document.querySelectorAll('.channel');
         const staticTransition = document.getElementById('staticTransition');
@@ -1067,7 +1025,6 @@
         const backButtons = document.querySelectorAll('.back-btn');
         let activeSubChannel = null;
 
-        // Sub-channel navigation: open a file
         archiveItems.forEach(item => {
             item.addEventListener('click', () => {
                 const fileNum = item.dataset.file;
@@ -1090,7 +1047,6 @@
             });
         });
 
-        // Sub-channel navigation: go back to archives
         backButtons.forEach(btn => {
             btn.addEventListener('click', () => {
                 playButtonClick();
@@ -1112,41 +1068,33 @@
             button.addEventListener('click', () => {
                 const channelNum = button.dataset.channel;
 
-                // Play sounds
                 playButtonClick();
 
                 setTimeout(() => {
                     playChannelStatic();
                 }, 50);
 
-                // Show static transition
                 staticTransition.classList.add('active');
                 
                 setTimeout(() => {
-                    // Switch active button
                     channelButtons.forEach(btn => btn.classList.remove('active'));
                     button.classList.add('active');
                     
-                    // Switch active channel
                     channels.forEach(channel => channel.classList.remove('active'));
                     document.getElementById(`channel-${channelNum}`).classList.add('active');
 
-                    // Close any open sub-channel
                     subChannels.forEach(sc => sc.classList.remove('active'));
                     const archiveGrid = document.querySelector('.archive-grid');
                     if (archiveGrid) archiveGrid.style.display = 'grid';
                     activeSubChannel = null;
 
-                    // Update channel display
                     currentChannelDisplay.textContent = `CH ${channelNum}`;
                     
-                    // Remove static
                     staticTransition.classList.remove('active');
                 }, 150);
             });
         });
 
-        // Random static flicker effect
         function randomFlicker() {
             if (Math.random() > 0.95) {
                 staticTransition.classList.add('active');
@@ -1157,7 +1105,6 @@
         }
         setInterval(randomFlicker, 5000);
 
-        // Keyboard navigation
         document.addEventListener('keydown', (e) => {
             if (e.key >= '1' && e.key <= '5') {
                 const channelNum = e.key.padStart(2, '0');
@@ -1166,7 +1113,6 @@
             }
         });
 
-        // Remove loading screen after animation
         setTimeout(() => {
             const loadingScreen = document.querySelector('.loading-screen');
             if (loadingScreen) {
@@ -1174,7 +1120,6 @@
             }
         }, 3500);
 
-        // Play startup sounds after loading screen
         setTimeout(() => {
             playCRTPowerOn();
             setTimeout(() => {
